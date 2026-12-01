@@ -1,4 +1,4 @@
-# PRD — Agent Orchestration System
+# PRD - Multi-Agent Orchestrator
 
 ## 1. Problem Statement
 Most public "AI agent" portfolio projects are single-agent toy demos: one LLM call, one tool, no memory, no oversight. Real production agent systems need task decomposition, specialized delegation, persistent memory, and a human safety valve. This project builds that — a supervisor agent that plans, delegates to tool-using specialist agents, validates their work, remembers across sessions, and escalates to a human when confidence is low or the action is sensitive.
@@ -19,7 +19,7 @@ Most public "AI agent" portfolio projects are single-agent toy demos: one LLM ca
 
 ## 4. Target Users (portfolio framing)
 - Primary: technical interviewers/hiring managers evaluating agentic-systems ability.
-- Secondary (real use): Gaurav himself, pointing the system at multi-step research/ops tasks (e.g., market research reports, codebase audits) and at future projects (Atlas Agent, JobPilot) as a reusable orchestration core.
+- Secondary (real use): Raj Singhal himself, pointing the system at multi-step research/ops tasks (e.g., market research reports, codebase audits) and at future projects (Atlas Agent, JobPilot) as a reusable orchestration core.
 
 ## 5. Core User Stories
 1. As an operator, I submit a complex task in natural language and see it decomposed into a visible plan before execution starts (or after, per approval level).

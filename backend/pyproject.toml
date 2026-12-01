@@ -1,7 +1,7 @@
 [project]
-name = "agent-orchestration-backend"
+name = "multi-agent-orchestrator-backend"
 version = "0.1.0"
-description = "Agent Orchestration System Backend"
+description = "Multi-Agent Orchestrator Backend"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

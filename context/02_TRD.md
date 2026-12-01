@@ -1,4 +1,4 @@
-# TRD — Agent Orchestration System
+# TRD - Multi-Agent Orchestrator
 
 ## 1. Architecture Overview
 

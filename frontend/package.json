@@ -1,5 +1,5 @@
 {
-  "name": "agent-orchestration-frontend",
+  "name": "multi-agent-orchestrator-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",

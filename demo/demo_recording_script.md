@@ -1,4 +1,4 @@
-# Demo Recording Script — Agent Orchestration System
+# Demo Recording Script - Multi-Agent Orchestrator
 # Target runtime: ≤ 5 minutes
 # Prerequisites: `docker-compose up -d --build` already running, all services healthy
 
@@ -20,7 +20,7 @@
 ### [0:00 – 0:20] Context — what we're looking at
 
 - Show browser navbar with 4 tabs: Task Operations, Human Reviews Queue, Trace Explorer & Replay, Memory Dashboard
-- Say: *"This is the Agent Orchestration System. I submit a task in natural language, the supervisor decomposes it into a plan, specialists execute it with real tool calls, a reviewer catches bad output, a human approves a sensitive action, and every decision is traceable, replayable, and stored in long-term memory."*
+- Say: *"This is the Multi-Agent Orchestrator. I submit a task in natural language, the supervisor decomposes it into a plan, specialists execute it with real tool calls, a reviewer catches bad output, a human approves a sensitive action, and every decision is traceable, replayable, and stored in long-term memory."*
 
 ---
 

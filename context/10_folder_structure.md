@@ -1,9 +1,9 @@
-# Production-Grade Folder Structure — Agent Orchestration System
+# Production-Grade Folder Structure - Multi-Agent Orchestrator
 
 This is the target repo layout. All phase file-touch maps in `06_implementation_plan.md` map onto this tree — nothing outside it unless explicitly flagged and approved.
 
 ```
-agent-orchestration-system/
+multi-agent-orchestrator/
 ├── AGENT.md
 ├── README.md
 ├── LICENSE

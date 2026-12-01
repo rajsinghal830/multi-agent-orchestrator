@@ -50,7 +50,7 @@ export default function App() {
           onClick={() => navigate('/')}
           style={{ fontWeight: 'bold', fontSize: '18px', color: '#89b4fa', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
         >
-          <span>⚡ Agent Orchestration Platform</span>
+          <span>⚡ Multi-Agent Orchestrator</span>
         </div>
         <div style={{ display: 'flex', gap: '12px' }}>
           <button

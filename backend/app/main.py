@@ -15,7 +15,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="Agent Orchestration System API",
+    title="Multi-Agent Orchestrator API",
     description="Decomposes, executes, and validates natural language tasks using specialized agents.",
     version="1.0.0"
 )

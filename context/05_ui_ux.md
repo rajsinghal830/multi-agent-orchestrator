@@ -1,4 +1,4 @@
-# UI/UX — Agent Orchestration System
+# UI/UX - Multi-Agent Orchestrator
 
 Two React surfaces, one app (routed), sharing the design language: dense, technical, dark-mode-first — think Grafana/Linear, not consumer chat UI. This mirrors the LLM Gateway's Grafana dashboards as the observability aesthetic reference.
 

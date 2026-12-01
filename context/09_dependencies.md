@@ -1,4 +1,4 @@
-# Approved Dependencies — Agent Orchestration System
+# Approved Dependencies - Multi-Agent Orchestrator
 
 Only these may be used. Any addition requires updating this file first (per AGENT.md hard rule).
 

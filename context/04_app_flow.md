@@ -1,4 +1,4 @@
-# App Flow — Agent Orchestration System
+# App Flow - Multi-Agent Orchestrator
 
 ## 1. Happy Path (No Escalation)
 1. Client `POST /tasks {request_text}` → task row created, status `intake`.

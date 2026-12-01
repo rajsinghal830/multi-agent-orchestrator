@@ -1,4 +1,4 @@
-# Implementation Plan — Agent Orchestration System
+# Implementation Plan - Multi-Agent Orchestrator
 
 Phases mirror the guide's 6-phase breakdown. Each phase lists scope, exit criteria, and the file-touch map so the coding agent (Antigravity) always knows exactly what it may create/modify in that phase.
 

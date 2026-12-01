@@ -1,4 +1,4 @@
-# AGENT.md — Agent Orchestration System
+# AGENT.md — Multi-Agent Orchestrator
 
 You are building this project inside the Antigravity IDE. Full spec lives in `context/`. Read the relevant doc(s) before writing code for any phase — do not rely on memory of this file alone.
 

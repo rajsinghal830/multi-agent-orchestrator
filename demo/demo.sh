@@ -2,7 +2,7 @@
 set -e
 
 echo "======================================================================"
-echo "          Agent Orchestration System — Automated Demo Walkthrough      "
+echo "          Multi-Agent Orchestrator - Automated Demo Walkthrough        "
 echo "======================================================================"
 
 API_URL=${API_BASE_URL:-"http://localhost:8000"}

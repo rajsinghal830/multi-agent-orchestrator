@@ -47,9 +47,9 @@ async def web_search(query: str) -> dict:
         return {
             "results": [
                 {
-                    "title": f"Agent Orchestration Trends: {query}",
+                    "title": f"Multi-Agent Orchestrator Trends: {query}",
                     "snippet": "Latest trends show a shift towards multi-agent networks, supervisor-specialist patterns, and sandboxed code execution.",
-                    "source": "https://example.com/agent-orchestration-trends"
+                    "source": "https://example.com/multi-agent-orchestrator-trends"
                 }
             ],
             "info": "Fallback mock search results used."

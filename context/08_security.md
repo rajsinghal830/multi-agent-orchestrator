@@ -1,4 +1,4 @@
-# Security — Agent Orchestration System
+# Security - Multi-Agent Orchestrator
 
 ## 1. Code Execution Sandboxing
 - The Code Execution specialist NEVER runs arbitrary code in the API/worker host process. Executes inside a restricted subprocess with: no network access, CPU/memory/time limits (resource limits or a dedicated lightweight container), read-only filesystem except a scoped tmp directory that is wiped after each invocation.
@@ -23,7 +23,7 @@
 - No PII-specific handling is assumed beyond what the user explicitly puts in a task request — document this assumption plainly in the README rather than over-claiming compliance.
 
 ## 6. Review UI Access
-- Review UI and its API are assumed single-operator (Gaurav) for this portfolio scope — no multi-user RBAC is in scope (unlike LLM Gateway's team model). This is stated explicitly as a scope boundary, not silently ignored, so it doesn't read as an oversight in review.
+- Review UI and its API are assumed single-operator (Raj Singhal) for this portfolio scope — no multi-user RBAC is in scope (unlike LLM Gateway's team model). This is stated explicitly as a scope boundary, not silently ignored, so it doesn't read as an oversight in review.
 
 ## 7. Dependency Hygiene
 - Approved-dependency-only policy (same as LLM Gateway's AGENT.md rule) — no ad-hoc `pip install` mid-build; new dependencies require an explicit update to `09_dependencies.md` first.

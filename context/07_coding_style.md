@@ -1,4 +1,4 @@
-# Coding Style — Agent Orchestration System
+# Coding Style - Multi-Agent Orchestrator
 
 Same conventions as LLM Gateway, extended for the agent/graph-specific parts.
 

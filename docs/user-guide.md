@@ -1,6 +1,6 @@
-# Operator User Guide — Agent Orchestration System
+# Operator User Guide - Multi-Agent Orchestrator
 
-Welcome to the Operator User Guide for the **Agent Orchestration System**. This guide provides an operational walkthrough for managing, reviewing, debugging, and inspecting natural language task workflows using the web dashboard and REST APIs.
+Welcome to the Operator User Guide for the **Multi-Agent Orchestrator**. This guide provides an operational walkthrough for managing, reviewing, debugging, and inspecting natural language task workflows using the web dashboard and REST APIs.
 
 ---
 
@@ -15,7 +15,7 @@ Welcome to the Operator User Guide for the **Agent Orchestration System**. This 
 
 ## 1. Submitting Tasks
 
-Tasks can be submitted to the Agent Orchestration System using the web interface at `/` or via the REST API.
+Tasks can be submitted to the Multi-Agent Orchestrator using the web interface at `/` or via the REST API.
 
 ### Submitting via API (`curl`)
 
@@ -202,10 +202,9 @@ To uphold explicit **privacy-by-design** principles, operators can delete any me
 
 ---
 
-## 5. Architecture & Sequence Diagrams
+## 5. Sequence Diagrams
 
-For visual reference, the following architectural and sequence diagrams are included in the repository documentation:
+For visual reference, the following sequence diagrams are included in the repository documentation:
 
-- **System Architecture**: [`docs/architecture-diagram.svg`](file:///f:/Agent-Orchestration/docs/architecture-diagram.svg)
-- **HITL Escalation Sequence**: [`docs/hitl-escalation-flow.svg`](file:///f:/Agent-Orchestration/docs/hitl-escalation-flow.svg)
-- **Memory Retrieval Sequence**: [`docs/memory-retrieval-flow.svg`](file:///f:/Agent-Orchestration/docs/memory-retrieval-flow.svg)
+- **HITL Escalation Sequence**: [`docs/hitl-escalation-flow.svg`](hitl-escalation-flow.svg)
+- **Memory Retrieval Sequence**: [`docs/memory-retrieval-flow.svg`](memory-retrieval-flow.svg)

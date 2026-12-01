@@ -17,7 +17,7 @@ def make_request(url, method="GET", data=None):
 
 def main():
     print("=" * 70)
-    print("DEMO SCENARIO: Agent Orchestration System End-to-End Walkthrough")
+    print("DEMO SCENARIO: Multi-Agent Orchestrator End-to-End Walkthrough")
     print("=" * 70)
 
     # 1. Primary Task Submission

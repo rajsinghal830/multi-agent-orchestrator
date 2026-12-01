@@ -1,4 +1,4 @@
-# Backend Schema — Agent Orchestration System
+# Backend Schema - Multi-Agent Orchestrator
 
 ## PostgreSQL Tables
 
