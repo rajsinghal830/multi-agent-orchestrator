@@ -48,3 +48,6 @@ Thumbs.db
 # Build artifacts
 *.tar.gz
 *.zip
+
+# Runtime ML artifacts
+backend/app/tools/artifacts/

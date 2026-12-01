@@ -19,6 +19,10 @@ Only these may be used. Any addition requires updating this file first (per AGEN
 | redis | short-term memory + pub/sub + Celery broker |
 | celery | async specialist execution + memory decay jobs |
 | chromadb | long-term semantic memory |
+| numpy | numerical arrays for synthetic data + model features |
+| pandas | synthetic dataset and feature-frame handling |
+| scikit-learn | GradientBoostingClassifier risk model |
+| scipy | KS two-sample feature drift detection |
 | opentelemetry-api / -sdk | tracing |
 | opentelemetry-exporter-otlp | export to local collector |
 | httpx | outbound HTTP (tools, MCP client transport) |

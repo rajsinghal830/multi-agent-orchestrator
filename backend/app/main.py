@@ -1,9 +1,10 @@
+import asyncio
 import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import memory, reviews, tasks, traces
+from app.api.routes import memory, models, reviews, tasks, traces
 from db.models import Base, engine
 
 # Setup logging config
@@ -32,6 +33,7 @@ app.add_middleware(
 # Mount Routers
 app.include_router(tasks.router)
 app.include_router(memory.router)
+app.include_router(models.router)
 app.include_router(reviews.router)
 app.include_router(traces.router)
 
@@ -45,6 +47,21 @@ async def startup_event():
             logger.info("Successfully created database tables on startup.")
     except Exception as e:
         logger.error(f"Error creating database tables on startup: {str(e)}")
+
+    # Load the predictive risk model artifact, or train one on first boot.
+    # Run in a worker thread so model fitting does not block startup.
+    try:
+        from app.tools.predictive_ml import initialize_model
+
+        model_health = await asyncio.to_thread(initialize_model)
+        logger.info(
+            "Predictive risk model ready: v%s (accuracy=%.4f, f1=%.4f)",
+            model_health["model_version"],
+            model_health["accuracy"],
+            model_health["f1_score"],
+        )
+    except Exception as e:
+        logger.error(f"Error initializing predictive risk model: {str(e)}")
 
 @app.get("/")
 def health_check():

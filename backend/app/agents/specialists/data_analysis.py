@@ -6,18 +6,19 @@ from app.agents.prompts.specialist_prompts import SPECIALIST_SYSTEM_PROMPT
 from app.agents.supervisor import clean_json_text
 from app.core.config import settings
 from app.providers import get_default_provider
+from app.tools.predictive_ml import FEATURE_NAMES
 from app.tools.registry import invoke_tool
 
 logger = logging.getLogger(__name__)
 
 # Bounded tool set constant per coding style
-ALLOWED_TOOLS = ["db_query", "file_read", "file_write"]
+ALLOWED_TOOLS = ["db_query", "file_read", "file_write", "predict_risk"]
 SPECIALIST_NAME = "data_analysis"
 
 class DataAnalysisSpecialist:
     """
     Data Analysis Specialist Agent.
-    Allowed tools: db_query, file_read, file_write
+    Allowed tools: db_query, file_read, file_write, predict_risk
     """
 
     def __init__(self):
@@ -45,6 +46,11 @@ class DataAnalysisSpecialist:
         )
 
         system_instruction += f"\n\nYou have access to the following tools: {', '.join(ALLOWED_TOOLS)}.\n"
+        system_instruction += (
+            "\nWhen using 'predict_risk', pass a 'features' object with numeric values for: "
+            + ", ".join(FEATURE_NAMES)
+            + ".\n"
+        )
         system_instruction += """To call a tool, output a JSON object matching this schema:
 {
   "thought": "reasoning for calling the tool",
