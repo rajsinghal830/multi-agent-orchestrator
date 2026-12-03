@@ -1,3 +1,4 @@
+
 name: Security Scan
 
 on:
@@ -8,6 +9,10 @@ on:
   schedule:
     # Run nightly at 02:00 UTC
     - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   gitleaks:
@@ -19,17 +24,28 @@ jobs:
       - name: Checkout code (full history)
         uses: actions/checkout@v4
         with:
-          # Scan the full git history, not just the latest commit
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Run Gitleaks
-        uses: gitleaks/gitleaks-action@v2
+      - name: Install Gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Fail the build if any secrets are detected
-          GITLEAKS_ENABLE_COMMENTS: true
-        with:
-          args: detect --source . --log-opts "--all" --redact --verbose
+          GITLEAKS_VERSION: "8.24.3"
+        run: |
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Scan complete Git history
+        run: |
+          gitleaks git \
+            --log-opts="--all" \
+            --redact=100 \
+            --verbose \
+            --exit-code=1 \
+            --report-format=json \
+            --report-path=gitleaks-report.json \
+            .
 
       - name: Upload Gitleaks report on failure
         if: failure()
@@ -38,6 +54,7 @@ jobs:
           name: gitleaks-report
           path: gitleaks-report.json
           retention-days: 14
+          if-no-files-found: ignore
 
   env-file-check:
     name: Verify .env not committed
@@ -49,20 +66,30 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Check .env never appears in git history
         run: |
-          if git log --all --full-history -- ".env" | grep -q "commit"; then
-            echo "ERROR: .env file appears in git history. Remove it with git-filter-repo."
+          ENV_HISTORY=$(git log --all --full-history --format="%H" -- ".env" ":(glob)**/.env")
+
+          if [ -n "$ENV_HISTORY" ]; then
+            echo "ERROR: .env file appears in Git history."
+            echo "Remove it using git-filter-repo."
             exit 1
           fi
-          echo "PASS: .env is not present in git history."
+
+          echo "PASS: .env is not present in Git history."
 
       - name: Check .env.example contains no real secrets
         run: |
-          # Ensure .env.example only contains placeholder values, not real keys
-          if grep -E "(sk-|AKIA|gsk_|AIza)[A-Za-z0-9_-]{20,}" .env.example 2>/dev/null; then
+          if [ ! -f .env.example ]; then
+            echo "ERROR: .env.example is missing."
+            exit 1
+          fi
+
+          if grep -qE "(sk-|AKIA|gsk_|AIza)[A-Za-z0-9_-]{20,}" .env.example; then
             echo "ERROR: .env.example appears to contain real API key patterns."
             exit 1
           fi
+
           echo "PASS: .env.example contains no real key patterns."
