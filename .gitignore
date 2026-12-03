@@ -51,3 +51,26 @@ Thumbs.db
 
 # Runtime ML artifacts
 backend/app/tools/artifacts/
+backend/data/model_registry/
+backend/data/model_registry_smoke/
+# Downloaded dataset (fetch and verify with backend/scripts/download_dataset.py)
+backend/data/raw/*.csv
+backend/data/raw/dataset_metadata.json
+
+# Additional secret protection
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Additional Python artifacts
+.mypy_cache/
+.ruff_cache/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db

@@ -12,7 +12,16 @@ from app.tools.registry import invoke_tool
 logger = logging.getLogger(__name__)
 
 # Bounded tool set constant per coding style
-ALLOWED_TOOLS = ["db_query", "file_read", "file_write", "predict_risk"]
+ALLOWED_TOOLS = [
+    "db_query",
+    "file_read",
+    "file_write",
+    "predict_risk",
+    "list_ml_models",
+    "get_ml_model_schema",
+    "predict_with_ml_model",
+    "compare_ml_models",
+]
 SPECIALIST_NAME = "data_analysis"
 
 class DataAnalysisSpecialist:
@@ -51,6 +60,17 @@ class DataAnalysisSpecialist:
             + ", ".join(FEATURE_NAMES)
             + ".\n"
         )
+        system_instruction += """
+Real-data model workflow:
+1. Use list_ml_models to discover the synthetic demo and registered real-data models.
+2. Use get_ml_model_schema with the chosen model_id before requesting or submitting features.
+3. Ask the user for any missing feature values. Never invent, guess, or impute model inputs.
+4. Use predict_with_ml_model with the exact model_id and a complete features object.
+5. If validation returns missing_features or invalid_features, request corrections instead of predicting.
+6. Use compare_ml_models for model comparison. Keep synthetic demo metrics separate from real-data metrics.
+7. Never fabricate churn probabilities, metrics, or model names. Report the tool's real output and explain its limitations.
+The existing 'predict_risk' tool remains available for the separate synthetic demo model.
+"""
         system_instruction += """To call a tool, output a JSON object matching this schema:
 {
   "thought": "reasoning for calling the tool",

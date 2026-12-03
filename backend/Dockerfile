@@ -10,6 +10,7 @@ WORKDIR /workspace
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     libpq-dev \
+    libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy packaging configuration and source directories
@@ -20,6 +21,8 @@ RUN touch README.md
 COPY app /workspace/app
 COPY db /workspace/db
 COPY tests /workspace/tests
+COPY data /workspace/data
+COPY scripts /workspace/scripts
 
 # Install the package and all dependencies
 RUN pip install --no-cache-dir .

@@ -1,0 +1,13 @@
+# Local runtime state and generated model artifacts
+app/tools/artifacts/
+data/model_registry/
+data/model_registry_smoke/
+data/raw/*.zip
+data/raw/dataset_metadata.json
+
+# Local environment and test/debug caches
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

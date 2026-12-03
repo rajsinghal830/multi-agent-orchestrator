@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import memory, models, reviews, tasks, traces
+from app.api.validation import install_validation_error_handler
 from db.models import Base, engine
 
 # Setup logging config
@@ -20,6 +21,8 @@ app = FastAPI(
     description="Decomposes, executes, and validates natural language tasks using specialized agents.",
     version="1.0.0"
 )
+
+install_validation_error_handler(app)
 
 # CORS middleware config
 app.add_middleware(

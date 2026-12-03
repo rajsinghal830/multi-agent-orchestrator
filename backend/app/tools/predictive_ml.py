@@ -53,6 +53,7 @@ MODEL_ARTIFACT_PATH = Path(
 DRIFT_WINDOW_SIZE = int(os.getenv("PREDICTIVE_DRIFT_WINDOW", "64"))
 DRIFT_MIN_SAMPLES = int(os.getenv("PREDICTIVE_DRIFT_MIN_SAMPLES", "5"))
 RISK_THRESHOLD = float(os.getenv("PREDICTIVE_RISK_THRESHOLD", "0.5"))
+DRIFT_ALPHA = float(os.getenv("PREDICTIVE_DRIFT_ALPHA", "0.05"))
 
 _lock = threading.RLock()
 _bundle: Optional[Dict[str, Any]] = None
@@ -63,6 +64,8 @@ _latest_drift: Dict[str, Any] = {
     "features": {},
     "window_size": 0,
     "computed_at": None,
+    "status": "insufficient_samples",
+    "insufficient_data": True,
 }
 
 
@@ -222,6 +225,8 @@ def _reset_drift_state() -> None:
         "features": {},
         "window_size": 0,
         "computed_at": None,
+        "status": "insufficient_samples",
+        "insufficient_data": True,
     }
 
 
@@ -277,6 +282,7 @@ def _compute_drift_locked(records: List[Dict[str, float]]) -> Dict[str, Any]:
             "features": {},
             "window_size": len(records),
             "computed_at": datetime.now(timezone.utc).isoformat(),
+            "status": "insufficient_samples",
             "insufficient_data": True,
         }
 
@@ -292,8 +298,12 @@ def _compute_drift_locked(records: List[Dict[str, float]]) -> Dict[str, Any]:
 
         statistic, p_value = ks_2samp(baseline_values, incoming_values)
         feature_results[feature] = {
+            "feature": feature,
             "statistic": float(statistic),
             "p_value": float(p_value),
+            "baseline_mean": float(sum(baseline_values) / len(baseline_values)),
+            "current_mean": float(sum(incoming_values) / len(incoming_values)),
+            "drift_detected": bool(p_value < DRIFT_ALPHA),
         }
         statistics.append(float(statistic))
         p_values.append(float(p_value))
@@ -305,6 +315,8 @@ def _compute_drift_locked(records: List[Dict[str, float]]) -> Dict[str, Any]:
             "features": {},
             "window_size": len(records),
             "computed_at": datetime.now(timezone.utc).isoformat(),
+            "status": "no_drift_detected",
+            "insufficient_data": False,
         }
 
     return {
@@ -314,6 +326,8 @@ def _compute_drift_locked(records: List[Dict[str, float]]) -> Dict[str, Any]:
         "features": feature_results,
         "window_size": len(records),
         "computed_at": datetime.now(timezone.utc).isoformat(),
+        "status": "drift_detected" if min(p_values) < DRIFT_ALPHA else "no_drift_detected",
+        "insufficient_data": False,
     }
 
 
@@ -331,6 +345,11 @@ def _health_locked() -> Dict[str, Any]:
         "f1_score": float(bundle["f1_score"]),
         "latest_drift_score": float(_latest_drift["score"]),
         "latest_drift_p_value": float(_latest_drift["p_value"]),
+        "latest_feature_drift": _latest_drift["features"],
+        "drift_status": _latest_drift.get("status", "insufficient_samples"),
+        "drift_alpha": DRIFT_ALPHA,
+        "drift_insufficient_data": bool(_latest_drift.get("insufficient_data", True)),
+        "latest_drift_computed_at": _latest_drift.get("computed_at"),
         "drift_window_size": len(_drift_window),
         "drift_min_samples": DRIFT_MIN_SAMPLES,
         "trained_at": bundle["trained_at"],
@@ -405,6 +424,9 @@ def predict_risk(
             "drift_score": float(drift["score"]),
             "drift_p_value": float(drift["p_value"]),
             "feature_drift": drift["features"],
+            "drift_status": drift.get("status", "insufficient_samples"),
+            "drift_alpha": DRIFT_ALPHA,
+            "drift_insufficient_data": bool(drift.get("insufficient_data", True)),
             "drift_window_size": int(drift["window_size"]),
         }
 

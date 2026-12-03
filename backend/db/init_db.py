@@ -243,6 +243,21 @@ async def initialize_database():
             INSERT INTO public.checkpoint_migrations (v) VALUES (1), (2), (3), (4), (5), (6), (7), (8), (9), (10) ON CONFLICT (v) DO NOTHING;
         """))
 
+        # 7. Re-apply grants after all operational and checkpoint tables exist.
+        # The earlier grant runs before trace/replay/checkpoint tables are created,
+        # so without this pass the orchestrator role cannot access LangGraph checkpoints.
+        logger.info("Granting privileges on operational and checkpoint tables to orchestrator...")
+        await conn.execute(text("""
+            DO $$
+            BEGIN
+                IF EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'orchestrator') THEN
+                    GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO orchestrator;
+                    GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO orchestrator;
+                END IF;
+            END
+            $$;
+        """))
+
         logger.info("Database security segmentation, HITL schema, Observability tables, and LangGraph Postgres checkpointer tables successfully configured.")
 
     await engine.dispose()

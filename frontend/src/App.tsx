@@ -3,6 +3,7 @@ import { Home } from './pages/Home';
 import { Reviews } from './pages/Reviews';
 import { TraceExplorer } from './pages/TraceExplorer';
 import { Memory } from './pages/Memory';
+import { ModelIntelligence } from './pages/ModelIntelligence';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -24,6 +25,7 @@ export default function App() {
     if (currentPath === '/reviews' || currentPath.startsWith('/reviews/')) return 'reviews';
     if (currentPath === '/traces' || currentPath.startsWith('/traces/')) return 'traces';
     if (currentPath === '/memory' || currentPath.startsWith('/memory/')) return 'memory';
+    if (currentPath === '/models' || currentPath.startsWith('/models/')) return 'models';
     return 'home';
   };
 
@@ -38,13 +40,16 @@ export default function App() {
     }}>
       {/* Top Navbar */}
       <div style={{
-        height: '60px',
+        minHeight: '60px',
         borderBottom: '1px solid #313244',
         backgroundColor: '#181825',
         display: 'flex',
         alignItems: 'center',
-        padding: '0 24px',
-        justifyContent: 'space-between'
+        padding: '10px 24px',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '10px',
+        boxSizing: 'border-box'
       }}>
         <div
           onClick={() => navigate('/')}
@@ -52,7 +57,7 @@ export default function App() {
         >
           <span>⚡ Multi-Agent Orchestrator</span>
         </div>
-        <div style={{ display: 'flex', gap: '12px' }}>
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           <button
             onClick={() => navigate('/')}
             style={{
@@ -108,10 +113,27 @@ export default function App() {
               padding: '6px 14px',
               fontWeight: 'bold',
               cursor: 'pointer',
-              fontSize: '13px'
+              fontSize: '13px',
+              whiteSpace: 'nowrap'
             }}
           >
             Memory Dashboard
+          </button>
+          <button
+            onClick={() => navigate('/models')}
+            style={{
+              backgroundColor: activeTab === 'models' ? '#313244' : 'transparent',
+              color: activeTab === 'models' ? '#89dceb' : '#a6adc8',
+              border: 'none',
+              borderRadius: '4px',
+              padding: '6px 14px',
+              fontWeight: 'bold',
+              cursor: 'pointer',
+              fontSize: '13px',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            Model Intelligence
           </button>
         </div>
       </div>
@@ -121,6 +143,7 @@ export default function App() {
       {activeTab === 'reviews' && <Reviews />}
       {activeTab === 'traces' && <TraceExplorer />}
       {activeTab === 'memory' && <Memory />}
+      {activeTab === 'models' && <ModelIntelligence />}
     </div>
   );
 }

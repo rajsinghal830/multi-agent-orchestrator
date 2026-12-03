@@ -157,6 +157,7 @@ def get_registered_tools() -> List[Dict[str, Any]]:
 try:
     import app.tools.db_query
     import app.tools.file_io
+    import app.tools.model_intelligence
     import app.tools.predictive_ml
     import app.tools.sandboxed_exec
     import app.tools.web_search

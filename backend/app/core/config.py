@@ -35,4 +35,8 @@ class Settings(BaseSettings):
     # Testing & Development
     MOCK_PROVIDERS: bool = False
 
+    # Model Intelligence / Operations
+    # When unset, POST /models/retrain is disabled server-side.
+    MODEL_ADMIN_TOKEN: str | None = None
+
 settings = Settings()
